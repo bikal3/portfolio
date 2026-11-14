@@ -28,6 +28,39 @@ function recordRows(study: Study): Row[] {
   return rows
 }
 
+/**
+ * The figure pops up beside the card while the title is hovered (or its link
+ * keyboard-focused), so it costs no scroll. Touch screens can't hover, so
+ * there it stays inline. The title sits above the card-wide link overlay
+ * (z-10) or it would never see the hover. `invisible` rather than `hidden`
+ * keeps a box, so lazy loading still fetches it before the first hover.
+ */
+function StudyTitle({ study }: { study: Study }) {
+  return (
+    <>
+      <span className="peer pointer-fine:relative pointer-fine:z-10">{study.title}</span>
+      {study.figure && (
+        // A plain img: next/image emits no srcset under `images.unoptimized`
+        // and rejects a hand-written one. sizes mirrors the layout: the w-96
+        // popup on fine pointers; otherwise, below md the 34rem column minus
+        // px-5, above it 70vw minus the w-52 sidebar and px-10.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={study.figure.full.src}
+          srcSet={`${study.figure.small.src} 800w, ${study.figure.full.src} 1200w`}
+          sizes="(pointer: fine) 384px, (min-width: 768px) calc(70vw - 288px), min(calc(100vw - 40px), 504px)"
+          width={study.figure.full.width}
+          height={study.figure.full.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="block mt-3 w-full h-auto rounded border border-border-strong pointer-fine:absolute pointer-fine:right-0 pointer-fine:top-14 pointer-fine:z-20 pointer-fine:mt-0 pointer-fine:w-96 pointer-fine:max-w-full pointer-fine:shadow-lg pointer-fine:pointer-events-none pointer-fine:invisible pointer-fine:opacity-0 pointer-fine:transition-opacity pointer-fine:peer-hover:visible pointer-fine:peer-hover:opacity-100 pointer-fine:group-focus-visible/link:visible pointer-fine:group-focus-visible/link:opacity-100"
+        />
+      )}
+    </>
+  )
+}
+
 function StudyEntry({ study }: { study: Study }) {
   const primary = study.demo ?? study.github
 
@@ -40,32 +73,14 @@ function StudyEntry({ study }: { study: Study }) {
             href={primary}
             target="_blank"
             rel="noopener noreferrer"
-            className="after:absolute after:inset-0 group-hover:text-accent transition-colors"
+            className="group/link after:absolute after:inset-0 group-hover:text-accent transition-colors"
           >
-            {study.title}
+            <StudyTitle study={study} />
           </a>
         ) : (
-          study.title
+          <StudyTitle study={study} />
         )}
       </h4>
-      {study.figure && (
-        // A plain img: next/image emits no srcset under `images.unoptimized`
-        // and rejects a hand-written one. sizes mirrors the layout: below md
-        // the 34rem column minus px-5; above it 70vw minus the w-52 sidebar
-        // and px-10.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={study.figure.full.src}
-          srcSet={`${study.figure.small.src} 800w, ${study.figure.full.src} 1200w`}
-          sizes="(min-width: 768px) calc(70vw - 288px), min(calc(100vw - 40px), 504px)"
-          width={study.figure.full.width}
-          height={study.figure.full.height}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="mt-3 w-full h-auto rounded border border-border-strong"
-        />
-      )}
       <p className="text-text-body mt-2">{study.description}</p>
       <div className="mt-4">
         <RecordTable rows={recordRows(study)} />

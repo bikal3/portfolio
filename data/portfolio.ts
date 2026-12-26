@@ -115,7 +115,7 @@ const PROJECTS: Study[] = [
     description:
       'Interactive web app presenting a GIS-based survey of invasive plants across 26 acres of the Hadwen Arboretum in Worcester, MA. Reveals that 42.6% of the arboretum contains at least one invasive species, with five-chapter narrative storytelling, species density maps, a threat index, and a management effort estimator.',
     github: 'https://github.com/bikal3/arboretum-invasive-species',
-    demo: 'https://arboretum-invasive-species.onrender.com',
+    demo: 'https://invasive-species.bikal3.com.np',
   },
   {
     title: 'MappingAfrica: Satellite Agricultural Field Segmentation',

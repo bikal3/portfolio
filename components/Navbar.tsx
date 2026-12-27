@@ -94,20 +94,24 @@ function SidebarContent({ active, isHome, onNav }: SidebarContentProps) {
         Download CV
       </a>
 
-      {/* Social links */}
-      <div className="border-t border-border-strong pt-4 flex flex-col gap-2">
-        {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-text-muted hover:text-accent transition-colors text-xs"
-          >
-            <Icon className="w-4 h-4" />
-            {label}
-          </a>
-        ))}
+      {/* Social links, with the desktop theme switch beside them. The mobile bar
+          has its own, so the drawer's copy stays hidden. */}
+      <div className="border-t border-border-strong pt-4 flex items-start justify-between">
+        <div className="flex flex-col gap-2">
+          {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-text-muted hover:text-accent transition-colors text-xs"
+            >
+              <Icon className="w-4 h-4" />
+              {label}
+            </a>
+          ))}
+        </div>
+        <ThemeToggle className="hidden md:block" />
       </div>
 
       {/* Nav links */}

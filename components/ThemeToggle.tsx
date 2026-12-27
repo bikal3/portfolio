@@ -15,7 +15,7 @@ import { useEffect } from 'react'
  * is unambiguous without announcing a checked state.
  *
  * `className` carries the display and position utilities because the two call
- * sites differ: inline in the mobile top bar, fixed top-right on desktop.
+ * sites differ: inline in the mobile top bar, beside the sidebar links on desktop.
  */
 export default function ThemeToggle({ className = '' }: { className?: string }) {
   // A stored choice wins forever; until one exists, keep tracking the OS so a

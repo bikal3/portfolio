@@ -4,7 +4,6 @@ import { IBM_Plex_Mono, Newsreader } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import BackToTop from '@/components/BackToTop'
-import ThemeToggle from '@/components/ThemeToggle'
 import Footer from '@/components/Footer'
 import profileImg from '@/data/profile.webp'
 import { profile } from '@/data/profile'
@@ -125,8 +124,6 @@ export default function RootLayout({
           768px as the sidebar arrives -- and runs to 124 at 1920px. Numbers and
           the clamp alternative are in the design spec. bg-bg is load-bearing:
           it masks the body graticule, which fails AA behind text.
-          The toggle wrapper below must carry the same cap; verify.mjs enforces
-          that there is only ever one `md:max-w-[...]` value in the document.
         */}
         <div className="max-w-[34rem] md:max-w-[70%] mx-auto flex min-h-screen bg-bg">
           <Navbar />
@@ -139,16 +136,6 @@ export default function RootLayout({
             <Footer />
           </main>
           <BackToTop />
-        </div>
-        {/*
-          Desktop switch. Fixed so it stays reachable while scrolling, but
-          width-capped and centred like the page container so it lands on the
-          content's right edge rather than drifting into the empty margin on a
-          wide screen. The wrapper ignores pointer events so it does not sit
-          over the content it spans.
-        */}
-        <div className="pointer-events-none fixed inset-x-0 top-5 z-50 mx-auto hidden md:max-w-[70%] justify-end px-10 md:flex">
-          <ThemeToggle className="pointer-events-auto block" />
         </div>
       </body>
     </html>

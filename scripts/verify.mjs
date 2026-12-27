@@ -79,9 +79,7 @@ check(
   )
 )
 
-// The desktop theme toggle is fixed and aligns to the content's right edge, so
-// its wrapper has to span exactly what the page wrapper spans. Nothing enforced
-// that before, and the two were only ever kept equal by hand.
+// The column width is set once, on the page wrapper; nothing else may cap it.
 const desktopCaps = [...new Set(dom.match(/md:max-w-\[[^\]]+\]/g) ?? [])]
 check('one desktop column width', desktopCaps.length === 1)
 check('canonical present', /<link[^>]+rel="canonical"/.test(dom))

@@ -104,9 +104,7 @@ renders correctly.
   Cloudflare's AI-crawler blocklist apply. Adding one that allows everything
   would override it.
 - **The column width is set once**, on the page wrapper in `app/layout.tsx`, and
-  no block inside carries its own cap. The desktop theme-toggle wrapper must
-  carry the same value, since it aligns to the content's right edge; `verify`
-  fails if the two disagree.
+  no block inside carries its own cap; `verify` fails if a second width appears.
 - **The graticule is painted on `body`** and the page wrapper's opaque
   background is what keeps it out from under text, where it measured below the
   WCAG AA contrast floor. `bg-bg` on that wrapper is load-bearing.

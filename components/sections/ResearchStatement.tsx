@@ -15,7 +15,7 @@ export default function ResearchStatement() {
         </p>
         <p>
           Recent work spans precipitation downscaling with deep learning,
-          wildfire trend analysis across three decades of satellite imagery, and
+          wildfire trend analysis across nearly four decades of satellite imagery, and
           glacial lake outburst flood hazard mapping in the Nepal Himalaya. I am
           drawn to problems where geospatial data can inform real decisions
           about climate risk, land use and disaster preparedness.

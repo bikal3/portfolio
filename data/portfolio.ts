@@ -79,7 +79,7 @@ const PROJECTS: Study[] = [
     sensors: ['NASA IMERG Early Run V07B', 'GOES-17 BCM', 'SRTM DEM (30 m)', 'HCDP rain gauges (~165)'],
     period: '2020–Jun 2021',
     description:
-      'Enhances NASA IMERG precipitation estimates from 10 km to 250 m resolution over Hawaii using a dual-branch CNN that fuses satellite imagery with topographic data. Enables finer-grained rainfall mapping for hydrological and climate applications.',
+      'Enhances NASA IMERG precipitation estimates from 10 km to 250 m resolution over Hawaiʻi using a dual-branch CNN that fuses satellite imagery with topographic data. Enables finer-grained rainfall mapping for hydrological and climate applications.',
     github: 'https://github.com/bikal3/dual-branch-unet-precip',
     demo: 'https://bikal3.github.io/dual-branch-unet-precip/',
   },

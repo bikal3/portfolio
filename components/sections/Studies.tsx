@@ -43,12 +43,12 @@ function StudyTitle({ study }: { study: Study }) {
         // A plain img: next/image emits no srcset under `images.unoptimized`
         // and rejects a hand-written one. sizes mirrors the layout: the w-96
         // popup on fine pointers; otherwise, below md the 34rem column minus
-        // px-5, above it 70vw minus the w-52 sidebar and px-10.
+        // px-5, above it max(70%, 56rem) minus the w-52 sidebar and px-10.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={study.figure.full.src}
           srcSet={`${study.figure.small.src} 800w, ${study.figure.full.src} 1200w`}
-          sizes="(pointer: fine) 384px, (min-width: 768px) calc(70vw - 288px), min(calc(100vw - 40px), 504px)"
+          sizes="(pointer: fine) 384px, (min-width: 1280px) calc(70vw - 288px), (min-width: 896px) 608px, (min-width: 768px) calc(100vw - 288px), min(calc(100vw - 40px), 504px)"
           width={study.figure.full.width}
           height={study.figure.full.height}
           alt=""

@@ -119,13 +119,12 @@ export default function RootLayout({
           Skip to content
         </a>
         {/*
-          Desktop cap is a percentage by request, not a measured value. It costs
-          a line-length cliff at the breakpoint -- 63 characters at 767px, 33 at
-          768px as the sidebar arrives -- and runs to 124 at 1920px. Numbers and
-          the clamp alternative are in the design spec. bg-bg is load-bearing:
-          it masks the body graticule, which fails AA behind text.
+          70% by request, with a 56rem floor. A bare 70% squeezed the text to
+          250px at 768px; 56rem is 70% of 1280px, so nothing changes from there
+          up. bg-bg is load-bearing: it masks the body graticule, which fails
+          AA behind text.
         */}
-        <div className="max-w-[34rem] md:max-w-[70%] mx-auto flex min-h-screen bg-bg">
+        <div className="max-w-[34rem] md:max-w-[max(70%,56rem)] mx-auto flex min-h-screen bg-bg">
           <Navbar />
           <main
             id="main-content"

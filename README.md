@@ -1,121 +1,75 @@
-# Bikal Shrestha - Portfolio
+# Bikal Shrestha
 
-Single-page academic portfolio: a record of studies rather than a product
-showcase. Built with Next.js 16, Tailwind CSS v4 and TypeScript, exported as
-static files.
+Spatial data · remote sensing · hazard mapping
 
-**Live:** [bikal3.com.np](https://bikal3.com.np)
+**[bikal3.com.np](https://bikal3.com.np)** ·
+[CV](https://bikal3.com.np/BikalShrestha-CV.pdf) ·
+[LinkedIn](https://linkedin.com/in/shresthabikal/) ·
+[Email](mailto:bikal3.bs@gmail.com)
 
-## Stack
+I'm a spatial data analyst based in Kathmandu, working where deep learning,
+remote sensing and environmental science meet. I build end-to-end pipelines,
+from raw satellite imagery to interactive tools anyone can open in a browser,
+and I care about reproducibility and checking results against ground truth.
 
-- **Framework:** Next.js 16 (App Router, `output: 'export'`)
-- **Styling:** Tailwind CSS v4, themed with native CSS `light-dark()`
-- **Type:** Newsreader (prose) and IBM Plex Mono (records, dates, labels)
-- **Language:** TypeScript
-- **Deployment:** GitHub Pages + Cloudflare DNS, on push to `main`
+I currently teach deep learning as a Senior Lecturer at Softwarica College of IT
+and E-commerce.
 
-## Development
+## Studies
 
-```bash
-npm install
-npm run dev                       # http://localhost:3000
-npm run lint && npx tsc --noEmit  # static checks
-npm run build                     # static export into out/
-npm run verify                    # assert the quality bar against out/
-```
+**Rasuwa Transboundary Flood** · 2026 ·
+[Live](https://rasuwaflood.bikal3.com.np) ·
+[Code](https://github.com/bikal3/rasuwa-flood)<br>
+Multi-sensor mapping of the August 2026 Bhote Koshi–Trishuli glacial flood in
+Nepal, validated against the Humanitarian OpenStreetMap Team ground survey.
 
-`npm run verify` is the regression net: 16 assertions parsed out of the built
-page and stylesheet, covering things that are easy to break by accident and
-invisible in review.
+**BhumiScan: Earth-Embedding Search for Nepal** · 2026 ·
+[Live](https://bhumiscan.bikal3.com.np/)<br>
+Click any place in Nepal and find the landscapes most like it. Scores 73.7%
+macro precision@10 against ESA WorldCover labels, 5.9× the random baseline.
 
-- **Headings:** exactly one `h1`, it comes first, no skipped levels
-- **Focus:** a global `:focus-visible` ring, with `main` opting out of it
-- **Links:** no nested anchors, skip link present, every `target="_blank"`
-  carries `rel="noopener"`
-- **Layout:** one desktop column width, no per-block measure caps, `body` keeps
-  its background colour, the page wrapper stays opaque
-- **Motion:** `prefers-reduced-motion` honoured
-- **Metadata:** canonical, `Person` JSON-LD, OG image dimensions
+**Dual-Branch U-Net for Precipitation Downscaling** · 2026 ·
+[Live](https://bikal3.github.io/dual-branch-unet-precip/) ·
+[Code](https://github.com/bikal3/dual-branch-unet-precip)<br>
+Sharpens NASA IMERG rainfall estimates over Hawaiʻi from 10 km to 250 m by
+fusing satellite imagery with terrain.
 
-Run it after `npm run build`: it reads `out/`, not the source. It is a net, not
-a formality, so when a check fails, fix the page rather than the check.
+**Mapping Invasive Species: Hadwen Arboretum** · 2025 ·
+[Live](https://invasive-species.bikal3.com.np) ·
+[Code](https://github.com/bikal3/arboretum-invasive-species)<br>
+A GIS survey of 26 acres in Worcester, MA, finding at least one invasive species
+across 42.6% of the arboretum.
 
-## Page structure
+**MappingAfrica: Satellite Agricultural Field Segmentation** · 2025 ·
+[Live](https://bikal3.github.io/mappingafrica-unet/) ·
+[Code](https://github.com/bikal3/mappingafrica-unet)<br>
+U-Net segmentation of farmland in Zambia, reaching 81.79% pixel accuracy and
+43.31% mIoU, with inference running in the browser.
 
-Sections in DOM order, which is also nav order so scroll-spy stays honest:
+**Peru Wildfire Dashboard** · 2025 ·
+[Live](https://bikal3.github.io/peru-wildfire/) ·
+[Code](https://github.com/bikal3/peru-wildfire)<br>
+Wildfire activity from 2000 to 2024 across more than 32,000 satellite hotspots,
+set against protected areas and indigenous territories.
 
-| Section | Source |
-|---------|--------|
-| Masthead | `components/sections/Masthead.tsx` |
-| Research statement | `components/sections/ResearchStatement.tsx` |
-| Publications, Thesis | `components/sections/Publications.tsx` |
-| Studies | `components/sections/Studies.tsx` |
-| Teaching | `components/sections/Teaching.tsx` |
-| Experience | `components/sections/PriorExperience.tsx` |
-| Education | `components/sections/Education.tsx` |
-| Contact | `components/sections/Contact.tsx` |
+**California Wildfire Analysis Dashboard** · 2024 ·
+[Live](https://mtbs-wildfires.bikal3.com.np/) ·
+[Code](https://github.com/bikal3/mtbs_wildfires)<br>
+Burn extent, severity and climate across California wildfires from 1984 to 2022.
 
-| Path | Contents |
-|------|----------|
-| `app/` | Root layout, page, global styles, OG card, 404 |
-| `components/sections/` | The sections above |
-| `components/ui/` | `RecordTable`, `SectionLabel`, icons |
-| `data/portfolio.ts` | Studies, teaching, prior experience, education |
-| `data/publications.ts` | Papers and thesis (ships empty, see below) |
-| `data/profile.ts` | Email, GitHub, LinkedIn, CV path - the only copy |
-| `data/figures/` | One screenshot per study, WebP, plus an 800px `-800` copy |
-| `docs/superpowers/` | Design spec and implementation plan |
-| `scripts/verify.mjs` | The quality-bar checks |
-| `scripts/capture-figures.mjs` | One-off figure capture, not a dependency |
-| `public/` | CV and `CNAME` |
+**Nepal GLOF Explorer** · 2023 ·
+[Live](https://himalayaglof.bikal3.com.np/) ·
+[Code](https://github.com/bikal3/himalaya-glof)<br>
+Glacial lake outburst flood hazard for 25 Himalayan lakes, tracked from 2000 to
+2024.
 
-## Editing content
+## Education
 
-Everything readable on the page comes from `data/`. No component needs touching
-to add or change content.
+- **MS in Geographic Information Science**, Clark University, 2024 – 2026
+- **MS in Data Analytics**, Clark University, 2021 – 2023
+- **BSc in Computer Science**, Coventry University, 2016 – 2019
 
-**A study** is one entry in `PROJECTS` in `data/portfolio.ts`. The array is
-exported sorted newest-first by `date` and grouped by year at render time, so
-position in the file does not matter. Each study carries an optional map-sheet
-record: `region`, `sensors`, `period`, `validation`. Any field left undefined is
-omitted from the table rather than rendered blank, which is deliberate: an
-academic reader reads a blank field as a gap in the work, so only state what a
-source actually supports.
+---
 
-**Publications and the thesis hide themselves.** `data/publications.ts` exports
-an empty `papers` array and a null `thesis`, and both sections return `null` in
-that state: no heading, no "coming soon". The layout is built and styled, and
-appears the moment real entries are pasted in. This is on purpose, because
-publication metadata is the one thing on an academic page that must never be
-invented.
-
-**Figures** are screenshots of each study's live site, captured once by
-`scripts/capture-figures.mjs` and committed as WebP. Playwright is deliberately
-not in `package.json`: nothing at build or runtime needs a browser. The exact
-invocation is in that script's header comment, and it sets `NODE_PATH`, because
-ESM resolution ignores it.
-
-Figures are decorative (`alt=""`) and optional, so a study without one still
-renders correctly.
-
-## Notes for anyone changing this
-
-- **There is no `robots.ts`, on purpose.** An absent `robots.txt` lets
-  Cloudflare's AI-crawler blocklist apply. Adding one that allows everything
-  would override it.
-- **The column width is set once**, on the page wrapper in `app/layout.tsx`, and
-  no block inside carries its own cap; `verify` fails if a second width appears.
-- **The graticule is painted on `body`** and the page wrapper's opaque
-  background is what keeps it out from under text, where it measured below the
-  WCAG AA contrast floor. `bg-bg` on that wrapper is load-bearing.
-- **The social card** is `app/opengraph-image.png` (1200x630) with alt text
-  alongside it. Next reads the file's real dimensions, so the `og:image:width`
-  and `height` tags cannot drift from the image.
-- `docs/superpowers/specs/` records why the layout is the way it is, including
-  measurements. Worth reading before changing the type or the column.
-
-## Contact
-
-- Email: bikal3.bs@gmail.com
-- GitHub: [github.com/bikal3](https://github.com/bikal3)
-- LinkedIn: [linkedin.com/in/shresthabikal](https://linkedin.com/in/shresthabikal/)
+This repository is the source of [bikal3.com.np](https://bikal3.com.np), built
+with Next.js, TypeScript and Tailwind CSS.
